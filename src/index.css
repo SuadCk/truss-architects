@@ -1,0 +1,90 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Outfit:wght@200;300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-gold: #c5a880;
+  --color-gold-dark: #9b7f57;
+  --color-gold-light: #dfcbb3;
+  --color-charcoal: #0c0d0e;
+  --color-charcoal-light: #16171a;
+  --color-charcoal-deep: #050506;
+  --color-concrete: #8e9091;
+  --color-concrete-light: #f5f5f7;
+  --color-concrete-dark: #636566;
+  
+  --font-serif: 'Cormorant Garamond', serif;
+  --font-sans: 'Outfit', sans-serif;
+}
+
+/* Base custom styles */
+html {
+  scroll-behavior: smooth;
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #0c0d0e;
+  color: #f5f5f7;
+  overflow-x: hidden;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0c0d0e;
+}
+::-webkit-scrollbar-thumb {
+  background: #c5a880;
+  border-radius: 0px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #9b7f57;
+}
+
+/* Custom transitions and utility classes */
+.transition-luxury {
+  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.text-stroke-gold {
+  -webkit-text-stroke: 1px #c5a880;
+  color: transparent;
+}
+
+.glass-nav {
+  background: rgba(12, 13, 14, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.gold-gradient {
+  background: linear-gradient(135deg, #dfcbb3 0%, #c5a880 50%, #9b7f57 100%);
+}
+
+.gold-gradient-text {
+  background: linear-gradient(135deg, #dfcbb3 0%, #c5a880 50%, #9b7f57 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Hide default App.css styles since we are overriding it */
+@utility hide-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
